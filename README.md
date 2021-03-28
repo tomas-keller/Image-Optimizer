@@ -16,8 +16,30 @@ to understand.
 - It walks files and detects basic image metadata
 - It prints a report with rough optimization hints
 
+The tool is intentionally conservative: it never overwrites images or writes
+new files. You can wire it into your own workflow or just run it ad hoc.
+
+## Usage
+
+After installing the package (or running it via `python -m`), you can invoke:
+
+```bash
+picsq ./assets
+```
+
+The output is a plain text list with one entry per image, including size,
+mode, detected format and a short suggestion line.
+
+You can point it at individual image files as well:
+
+```bash
+picsq hero.jpg avatar.png
+```
+
+The CLI has no configuration system yet; the idea is to keep the tool small
+and make options grow only when needed.
+
 ## Status
 
 Work in progress. The CLI and analysis core are being sketched out step by
 step with small, incremental changes.
-

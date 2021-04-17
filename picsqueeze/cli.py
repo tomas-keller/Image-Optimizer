@@ -16,6 +16,12 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="+",
         help="One or more files or directories containing images.",
     )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="Only show the first N images (0 = no limit).",
+    )
     return parser
 
 
@@ -27,6 +33,9 @@ def main(argv: List[str] | None = None) -> int:
     all_images = []
     for root in roots:
         all_images.extend(iter_image_files(root))
+
+    if args.limit and args.limit > 0:
+        all_images = all_images[: args.limit]
 
     suggestions = analyze_paths(all_images)
 
@@ -44,4 +53,3 @@ def main(argv: List[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

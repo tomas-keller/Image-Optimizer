@@ -43,3 +43,17 @@ and make options grow only when needed.
 
 Work in progress. The CLI and analysis core are being sketched out step by
 step with small, incremental changes.
+
+## Local development
+
+If you want to poke at the code locally:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
+make test
+```
+
+The tests are intentionally light and mostly serve as a safety net around the
+image suggestion heuristics and file discovery helpers.
